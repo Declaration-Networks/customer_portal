@@ -5,7 +5,7 @@
 # has its own private IP (BIND_IP) with its own public IP and DNS name pointing at it.
 #
 # Interactive:      sudo ./install.sh
-# Non-interactive:  sudo INSTANCE=nb BIND_IP=10.0.1.11 NGINX_HOST=portal.example.com \
+# Non-interactive:  sudo INSTANCE=nb BIND_IP=172.16.0.11 NGINX_HOST=portal.example.com \
 #                        API_USERNAME=portal-api SONAR_URL=https://x.sonar.software \
 #                        EMAIL_ADDRESS=admin@example.com ./install.sh      (password is still asked)
 # Options (environment): STAGING=1  use Let's Encrypt staging (untrusted test certificate)
