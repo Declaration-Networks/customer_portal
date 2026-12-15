@@ -5,8 +5,8 @@ each gets its own private IP (with its own public IP and DNS name), container na
 certificate, settings database and branding.
 
 ```
-/opt/sonar/customer_portalNB/   clone for instance "nb"  -> container sonar-portal-nb, BIND_IP 10.0.1.11
-/opt/sonar/customer_portalPZ/   clone for instance "pz"  -> container sonar-portal-pz, BIND_IP 10.0.1.12
+/opt/sonar/customer_portalNB/   clone for instance "nb"  -> container sonar-portal-nb, BIND_IP 172.16.0.11
+/opt/sonar/customer_portalPZ/   clone for instance "pz"  -> container sonar-portal-pz, BIND_IP 172.16.0.12
 ```
 
 Per clone (not in git): `.env` (settings and secrets, mode 600), `data/certbot/` (certificates),
@@ -15,7 +15,7 @@ Per clone (not in git): `.env` (settings and secrets, mode 600), `data/certbot/`
 ## Requirements
 
 - Ubuntu 22.04 LTS or newer; `install.sh` installs Docker Engine and the Compose plugin if missing.
-- A private IP on the host for each instance, mapped in Azure to a public IP.
+- A private IP on the host for each instance (added to netplan as `/32`), mapped in Azure to a public IP.
 - An A record for the portal's domain pointing at that public IP (and no AAAA record).
 - Inbound TCP 80 and 443 to that private IP allowed in the network security group.
 - A dedicated Sonar API user. The password cannot contain `^`, `\` or `'`.
